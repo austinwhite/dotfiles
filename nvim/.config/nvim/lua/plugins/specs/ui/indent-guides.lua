@@ -13,8 +13,8 @@ return {
   },
   config = function(_, opts)
     local function set_ibl_highlights()
-      vim.api.nvim_set_hl(0, "IblIndent", { fg = "#1f232b", nocombine = true })
-      vim.api.nvim_set_hl(0, "IblScope", { fg = "#343a46", nocombine = true })
+      vim.api.nvim_set_hl(0, "IblIndent", { link = "Whitespace" })
+      vim.api.nvim_set_hl(0, "IblScope", { link = "NonText" })
     end
 
     set_ibl_highlights()

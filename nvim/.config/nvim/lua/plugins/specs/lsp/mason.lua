@@ -19,27 +19,27 @@ return {
       ui = {
         backdrop = 100,
         border = {
-          { "╭", "NormalFloat" },
-          { "─", "NormalFloat" },
-          { "╮", "NormalFloat" },
-          { "│", "NormalFloat" },
-          { "╯", "NormalFloat" },
-          { "─", "NormalFloat" },
-          { "╰", "NormalFloat" },
-          { "│", "NormalFloat" },
+          { "╭", "FloatBorder" },
+          { "─", "FloatBorder" },
+          { "╮", "FloatBorder" },
+          { "│", "FloatBorder" },
+          { "╯", "FloatBorder" },
+          { "─", "FloatBorder" },
+          { "╰", "FloatBorder" },
+          { "│", "FloatBorder" },
         },
       },
     })
 
     local border = {
-      { "╭", "NormalFloat" },
-      { "─", "NormalFloat" },
-      { "╮", "NormalFloat" },
-      { "│", "NormalFloat" },
-      { "╯", "NormalFloat" },
-      { "─", "NormalFloat" },
-      { "╰", "NormalFloat" },
-      { "│", "NormalFloat" },
+      { "╭", "FloatBorder" },
+      { "─", "FloatBorder" },
+      { "╮", "FloatBorder" },
+      { "│", "FloatBorder" },
+      { "╯", "FloatBorder" },
+      { "─", "FloatBorder" },
+      { "╰", "FloatBorder" },
+      { "│", "FloatBorder" },
     }
 
     local hover = vim.lsp.handlers.hover

@@ -1,12 +1,12 @@
 local border = {
-  { "╭", "NormalFloat" },
-  { "─", "NormalFloat" },
-  { "╮", "NormalFloat" },
-  { "│", "NormalFloat" },
-  { "╯", "NormalFloat" },
-  { "─", "NormalFloat" },
-  { "╰", "NormalFloat" },
-  { "│", "NormalFloat" },
+  { "╭", "FloatBorder" },
+  { "─", "FloatBorder" },
+  { "╮", "FloatBorder" },
+  { "│", "FloatBorder" },
+  { "╯", "FloatBorder" },
+  { "─", "FloatBorder" },
+  { "╰", "FloatBorder" },
+  { "│", "FloatBorder" },
 }
 
 return {
@@ -26,7 +26,7 @@ return {
     confirmation = {
       border = border,
       win_options = {
-        winhighlight = "Normal:NormalFloat,FloatBorder:NormalFloat",
+        winhighlight = "Normal:NormalFloat,FloatBorder:FloatBorder",
       },
     },
   },

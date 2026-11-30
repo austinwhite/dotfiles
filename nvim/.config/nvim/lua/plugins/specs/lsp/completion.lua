@@ -38,6 +38,9 @@ return {
     require("blink.cmp").setup(opts)
 
     local function apply_completion_highlights()
+      if vim.g.colors_name == "cursor" then
+        return
+      end
       local normal_float = vim.api.nvim_get_hl(0, { name = "NormalFloat" })
       local title = vim.api.nvim_get_hl(0, { name = "Title" })
       local comment = vim.api.nvim_get_hl(0, { name = "Comment" })
