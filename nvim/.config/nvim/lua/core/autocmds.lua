@@ -34,6 +34,37 @@ vim.api.nvim_create_autocmd("ColorScheme", {
   callback = apply_float_highlights,
 })
 
+local function transparent_background()
+  -- Let the terminal supply the background without changing the shared theme.
+  for _, group in ipairs({
+    "Normal",
+    "NormalNC",
+    "LineNr",
+    "CursorLineNr",
+    "SignColumn",
+    "FoldColumn",
+    "WinSeparator",
+    "DiagnosticSignError",
+    "DiagnosticSignWarn",
+    "DiagnosticSignInfo",
+    "DiagnosticSignHint",
+    "DiagnosticSignOk",
+  }) do
+    local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
+    hl.bg = nil
+    hl.ctermbg = nil
+    vim.api.nvim_set_hl(0, group, hl)
+  end
+end
+
+vim.api.nvim_create_autocmd("ColorScheme", {
+  group = augroup,
+  desc = "Use the terminal background for editor windows and gutters",
+  callback = transparent_background,
+})
+
+transparent_background()
+
 vim.api.nvim_create_autocmd("TextYankPost", {
   group = augroup,
   desc = "Highlight yanked text",
