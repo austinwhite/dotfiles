@@ -3,7 +3,7 @@ local M = {}
 function M.setup()
   local group = vim.api.nvim_create_augroup("TerminalFloatBackground", { clear = true })
   -- Mix 6% white into the terminal background. Keep this outside the shared theme.
-  local lightness = 0.06
+  local lightness = 0.03
   local background
   local groups = {
     "NormalFloat", "FloatBorder", "FloatTitle", "FloatFooter",
