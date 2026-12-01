@@ -1,5 +1,37 @@
 vim.g.mapleader = " "
 
+-- Plugin-local Escape mappings take precedence. For ordinary floats, close only
+-- the focused window; :close preserves modified buffers and runs window cleanup.
+vim.keymap.set("n", "<Esc>", function()
+  if vim.api.nvim_win_get_config(0).relative ~= "" then
+    return "<Cmd>close<CR>"
+  end
+  return "<Esc>"
+end, { expr = true, desc = "Dismiss focused floating window" })
+
+local dismiss_group = vim.api.nvim_create_augroup("DismissTemporaryWindows", { clear = true })
+vim.api.nvim_create_autocmd("FileType", {
+  group = dismiss_group,
+  pattern = "lazy",
+  callback = function(ev)
+    -- Reuse Lazy's own q mapping so its backdrop and other state are cleaned up.
+    vim.keymap.set("n", "<Esc>", "q", {
+      buffer = ev.buf,
+      remap = true,
+      desc = "Close Lazy",
+    })
+  end,
+})
+vim.api.nvim_create_autocmd("FileType", {
+  group = dismiss_group,
+  pattern = { "undotree", "UndotreeDiff" },
+  callback = function(ev)
+    vim.keymap.set("n", "<Esc>", function()
+      require("undotree").close()
+    end, { buffer = ev.buf, desc = "Close undo tree and preview" })
+  end,
+})
+
 -- buffers
 vim.keymap.set("n", "<leader>bd", "<cmd>bd<CR>", { desc = "Delete buffer" })
 local function delete_buffers(keep_current)

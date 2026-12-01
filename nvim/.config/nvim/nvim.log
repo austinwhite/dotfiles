@@ -1,1 +1,4 @@
 WRN 2026-11-30T22:11:08.070 ?.72081    server_start:197: Failed to start server: operation not permitted: /Users/austin/.xdg/nvim.72081.0
+WRN 2026-11-30T22:17:53.635 ?.75241    server_start:197: Failed to start server: operation not permitted: /Users/austin/.xdg/nvim.75241.0
+WRN 2026-11-30T22:19:58.219 ?.76508    server_start:197: Failed to start server: operation not permitted: /Users/austin/.xdg/nvim.76508.0
+WRN 2026-11-30T22:25:12.128 ?.78986    server_start:197: Failed to start server: operation not permitted: /Users/austin/.xdg/nvim.78986.0
