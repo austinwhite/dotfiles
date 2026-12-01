@@ -5,10 +5,11 @@ return {
   keys = {
     {
       "<leader>cf",
+      mode = { "n", "x" },
       function()
         require("conform").format({ async = true, lsp_format = "fallback" })
       end,
-      desc = "Format buffer",
+      desc = "Format buffer or selection",
     },
   },
   opts = {

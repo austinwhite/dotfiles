@@ -20,6 +20,14 @@ return {
   opts = {
     default_file_explorer = true,
     columns = { "icon" },
+    keymaps = {
+      ["<C-h>"] = false,
+      ["<C-l>"] = false,
+      ["<C-s>"] = false,
+      ["<C-x>"] = { "actions.select", opts = { horizontal = true } },
+      ["<C-v>"] = { "actions.select", opts = { vertical = true } },
+      ["gR"] = "actions.refresh",
+    },
     view_options = {
       show_hidden = true,
     },

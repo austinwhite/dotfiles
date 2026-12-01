@@ -21,6 +21,7 @@ return {
   keys = {
     {
       "<leader>u",
+      desc = "Toggle undo tree",
       function()
         local current_ft = vim.bo.filetype
 

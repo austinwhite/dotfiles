@@ -88,11 +88,21 @@ return {
         end
 
         map("gd", vim.lsp.buf.definition, "Go to definition")
-        map("gr", vim.lsp.buf.references, "Go to references")
         map("K", function()
           vim.lsp.buf.hover({ border = border })
         end, "Hover documentation")
-        map("<leader>ca", vim.lsp.buf.code_action, "Code action")
+        map("<leader>ca", function()
+          if vim.bo.filetype == "rust" and vim.fn.exists(":RustLsp") == 2 then
+            vim.cmd.RustLsp("codeAction")
+          else
+            vim.lsp.buf.code_action()
+          end
+        end, "Code action")
+        -- Native LSP actions preserve the active Visual selection for every language.
+        vim.keymap.set("x", "<leader>ca", vim.lsp.buf.code_action, {
+          buffer = args.buf,
+          desc = "Code action for selection",
+        })
         map("<leader>cr", vim.lsp.buf.rename, "Rename symbol")
       end,
     })

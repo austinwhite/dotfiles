@@ -65,6 +65,8 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 
 transparent_background()
 
+require("core.float-background").setup()
+
 vim.api.nvim_create_autocmd("TextYankPost", {
   group = augroup,
   desc = "Highlight yanked text",

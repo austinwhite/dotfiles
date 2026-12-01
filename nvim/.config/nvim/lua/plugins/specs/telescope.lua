@@ -30,11 +30,7 @@ return {
           treesitter = false,
         },
         mappings = {
-          i = {
-            ["<Esc><Esc>"] = actions.close,
-          },
           n = {
-            ["<Esc><Esc>"] = actions.close,
             q = actions.close,
           },
         },

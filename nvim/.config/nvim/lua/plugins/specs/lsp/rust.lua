@@ -21,7 +21,6 @@ return {
     }
   end,
   keys = {
-    { "<leader>ca", function() vim.cmd.RustLsp("codeAction") end, ft = "rust", desc = "Rust code action" },
     { "<leader>dr", function() vim.cmd.RustLsp("debuggables") end, ft = "rust", desc = "Rust debuggables" },
   },
 }
