@@ -18,11 +18,14 @@ function M.setup()
   }
 
   local function apply()
+    local normal = vim.api.nvim_get_hl(0, { name = "Normal", link = false })
     for _, name in ipairs(groups) do
       local hl = vim.api.nvim_get_hl(0, { name = name, link = false })
       -- Border glyphs occupy rectangular cells: filling those cells also paints
       -- outside rounded corners. Let the terminal show through the whole frame.
-      if name:match("Border$") or name:match("Title$") or name == "FloatFooter" then
+      if name:match("^Telescope") then
+        hl.bg = normal.bg
+      elseif name:match("Border$") or name:match("Title$") or name == "FloatFooter" then
         hl.bg = nil
       else
         hl.bg = background

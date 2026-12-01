@@ -23,7 +23,7 @@ return {
     local actions = require("telescope.actions")
 
     require("telescope").setup({
-      defaults = {
+      defaults = require("telescope.themes").get_ivy({
         prompt_prefix = "  ",
         selection_caret = " ",
         preview = {
@@ -34,7 +34,7 @@ return {
             q = actions.close,
           },
         },
-      },
+      }),
       extensions = {
         fzf = {},
       },
